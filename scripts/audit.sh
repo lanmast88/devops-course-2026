@@ -31,5 +31,11 @@ openssl x509 -in /etc/ssl/certs/devops.crt -noout -checkend "$((30*86400))"
 check 'Срок действия сертификата' 0 "$?"
 unsafe=$(find /var/www/devops-site -perm -o+w -print -quit) || unsafe=error
 check 'Права сайта и ключа TLS' 600 "$unsafe$(sudo stat -c %a /etc/ssl/private/devops.key)"
+echo '[5] Контейнеризация'
+check Docker active "$(systemctl is-active docker)"
+check PostgreSQL healthy "$(docker inspect -f '{{.State.Health.Status}}' app-db-1)"
+ports=$(ss -H -ltn | awk '$4~/:(5000|5432)$/ && $4!~/^127[.]0[.]0[.]1:/ {print $4}') || ports=error
+check 'Нет внешних портов приложения и БД' '' "$ports"
+check 'Права .env' 600 "$(stat -c %a "$HOME/app/.env")"
 echo "Пройдено: $PASS, не пройдено: $FAIL"
 [[ $FAIL -eq 0 ]]

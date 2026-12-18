@@ -39,3 +39,5 @@ sudo nginx -t && sudo systemctl reload nginx
 
 Скопировать только публичный сертификат на клиент в ~/devops.crt. Сценарий scripts/deploy.sh --dry-run показывает план, без параметров выполняет доставку и проверяет HTTPS.
 
+## 9. Контейнеризация
+Docker Engine и плагин Compose из официального apt-репозитория Docker для Ubuntu. Уточнить версию командой docker version. Членство в группе docker даёт привилегии уровня root, доступ предназначен для администратора devops. Проект /home/devops/app, секреты в /home/devops/app/.env с режимом 600. Сервис db использует PostgreSQL 16 и том db_data, доступен только в сети backend. Gunicorn публикуется на 127.0.0.1:5000. Nginx передаёт /app/ на http://127.0.0.1:5000/ с удалением префикса.
