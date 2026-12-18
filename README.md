@@ -1,1 +1,2 @@
-# devops-course-2026
+# DevOps Course 2026
+Учебный репозиторий курса "Инструменты DevOps".
